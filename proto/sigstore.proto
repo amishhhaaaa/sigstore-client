@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package sigstore.v1;
+
+option go_package = "github.com/amishhhaaaa/sigstore-client/gen/sigstorepb";
+
+service Sigstore {
+  rpc CreateEntry(CreateEntryRequest) returns (CreateEntryResponse);
+}
+
+message CreateEntryRequest {
+  bytes sha256_digest = 1;
+}
+
+message CreateEntryResponse {
+  bytes signature = 1;
+  bytes public_key_der = 2;
+  bytes tlog_entry_json = 3;
+}
