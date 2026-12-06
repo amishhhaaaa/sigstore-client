@@ -23,3 +23,5 @@ to add one more client that uses grpc to make a single client that can interact 
 langage.
 The flow of use for that client looks like,
 ![General Client](assets/general-client.png)
+This would keep the client separate from the codebase and teams would get a general point for
+customisation, and we would not need to rewrite code to use sigstore.
