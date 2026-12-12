@@ -21,27 +21,27 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type CreateEntryRequest struct {
+type CreateEntryResponseFromHashRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Sha256Digest  []byte                 `protobuf:"bytes,1,opt,name=sha256_digest,json=sha256Digest,proto3" json:"sha256_digest,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreateEntryRequest) Reset() {
-	*x = CreateEntryRequest{}
+func (x *CreateEntryResponseFromHashRequest) Reset() {
+	*x = CreateEntryResponseFromHashRequest{}
 	mi := &file_sigstore_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreateEntryRequest) String() string {
+func (x *CreateEntryResponseFromHashRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreateEntryRequest) ProtoMessage() {}
+func (*CreateEntryResponseFromHashRequest) ProtoMessage() {}
 
-func (x *CreateEntryRequest) ProtoReflect() protoreflect.Message {
+func (x *CreateEntryResponseFromHashRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_sigstore_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -53,41 +53,40 @@ func (x *CreateEntryRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreateEntryRequest.ProtoReflect.Descriptor instead.
-func (*CreateEntryRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use CreateEntryResponseFromHashRequest.ProtoReflect.Descriptor instead.
+func (*CreateEntryResponseFromHashRequest) Descriptor() ([]byte, []int) {
 	return file_sigstore_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *CreateEntryRequest) GetSha256Digest() []byte {
+func (x *CreateEntryResponseFromHashRequest) GetSha256Digest() []byte {
 	if x != nil {
 		return x.Sha256Digest
 	}
 	return nil
 }
 
-type CreateEntryResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Signature     []byte                 `protobuf:"bytes,1,opt,name=signature,proto3" json:"signature,omitempty"`
-	PublicKeyDer  []byte                 `protobuf:"bytes,2,opt,name=public_key_der,json=publicKeyDer,proto3" json:"public_key_der,omitempty"`
-	TlogEntryJson []byte                 `protobuf:"bytes,3,opt,name=tlog_entry_json,json=tlogEntryJson,proto3" json:"tlog_entry_json,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+type CreateEntryResponseFromHashResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	TlogEntryJson    []byte                 `protobuf:"bytes,1,opt,name=tlog_entry_json,json=tlogEntryJson,proto3" json:"tlog_entry_json,omitempty"`
+	TlogResponseJson []byte                 `protobuf:"bytes,2,opt,name=tlog_response_json,json=tlogResponseJson,proto3" json:"tlog_response_json,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
-func (x *CreateEntryResponse) Reset() {
-	*x = CreateEntryResponse{}
+func (x *CreateEntryResponseFromHashResponse) Reset() {
+	*x = CreateEntryResponseFromHashResponse{}
 	mi := &file_sigstore_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreateEntryResponse) String() string {
+func (x *CreateEntryResponseFromHashResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreateEntryResponse) ProtoMessage() {}
+func (*CreateEntryResponseFromHashResponse) ProtoMessage() {}
 
-func (x *CreateEntryResponse) ProtoReflect() protoreflect.Message {
+func (x *CreateEntryResponseFromHashResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_sigstore_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -99,28 +98,21 @@ func (x *CreateEntryResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreateEntryResponse.ProtoReflect.Descriptor instead.
-func (*CreateEntryResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use CreateEntryResponseFromHashResponse.ProtoReflect.Descriptor instead.
+func (*CreateEntryResponseFromHashResponse) Descriptor() ([]byte, []int) {
 	return file_sigstore_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *CreateEntryResponse) GetSignature() []byte {
-	if x != nil {
-		return x.Signature
-	}
-	return nil
-}
-
-func (x *CreateEntryResponse) GetPublicKeyDer() []byte {
-	if x != nil {
-		return x.PublicKeyDer
-	}
-	return nil
-}
-
-func (x *CreateEntryResponse) GetTlogEntryJson() []byte {
+func (x *CreateEntryResponseFromHashResponse) GetTlogEntryJson() []byte {
 	if x != nil {
 		return x.TlogEntryJson
+	}
+	return nil
+}
+
+func (x *CreateEntryResponseFromHashResponse) GetTlogResponseJson() []byte {
+	if x != nil {
+		return x.TlogResponseJson
 	}
 	return nil
 }
@@ -129,15 +121,14 @@ var File_sigstore_proto protoreflect.FileDescriptor
 
 const file_sigstore_proto_rawDesc = "" +
 	"\n" +
-	"\x0esigstore.proto\x12\vsigstore.v1\"9\n" +
-	"\x12CreateEntryRequest\x12#\n" +
-	"\rsha256_digest\x18\x01 \x01(\fR\fsha256Digest\"\x81\x01\n" +
-	"\x13CreateEntryResponse\x12\x1c\n" +
-	"\tsignature\x18\x01 \x01(\fR\tsignature\x12$\n" +
-	"\x0epublic_key_der\x18\x02 \x01(\fR\fpublicKeyDer\x12&\n" +
-	"\x0ftlog_entry_json\x18\x03 \x01(\fR\rtlogEntryJson2\\\n" +
-	"\bSigstore\x12P\n" +
-	"\vCreateEntry\x12\x1f.sigstore.v1.CreateEntryRequest\x1a .sigstore.v1.CreateEntryResponseB7Z5github.com/amishhhaaaa/sigstore-client/gen/sigstorepbb\x06proto3"
+	"\x0esigstore.proto\x12\vsigstore.v1\"I\n" +
+	"\"CreateEntryResponseFromHashRequest\x12#\n" +
+	"\rsha256_digest\x18\x01 \x01(\fR\fsha256Digest\"{\n" +
+	"#CreateEntryResponseFromHashResponse\x12&\n" +
+	"\x0ftlog_entry_json\x18\x01 \x01(\fR\rtlogEntryJson\x12,\n" +
+	"\x12tlog_response_json\x18\x02 \x01(\fR\x10tlogResponseJson2\x8d\x01\n" +
+	"\bSigstore\x12\x80\x01\n" +
+	"\x1bCreateEntryResponseFromHash\x12/.sigstore.v1.CreateEntryResponseFromHashRequest\x1a0.sigstore.v1.CreateEntryResponseFromHashResponseB7Z5github.com/amishhhaaaa/sigstore-client/gen/sigstorepbb\x06proto3"
 
 var (
 	file_sigstore_proto_rawDescOnce sync.Once
@@ -153,12 +144,12 @@ func file_sigstore_proto_rawDescGZIP() []byte {
 
 var file_sigstore_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_sigstore_proto_goTypes = []any{
-	(*CreateEntryRequest)(nil),  // 0: sigstore.v1.CreateEntryRequest
-	(*CreateEntryResponse)(nil), // 1: sigstore.v1.CreateEntryResponse
+	(*CreateEntryResponseFromHashRequest)(nil),  // 0: sigstore.v1.CreateEntryResponseFromHashRequest
+	(*CreateEntryResponseFromHashResponse)(nil), // 1: sigstore.v1.CreateEntryResponseFromHashResponse
 }
 var file_sigstore_proto_depIdxs = []int32{
-	0, // 0: sigstore.v1.Sigstore.CreateEntry:input_type -> sigstore.v1.CreateEntryRequest
-	1, // 1: sigstore.v1.Sigstore.CreateEntry:output_type -> sigstore.v1.CreateEntryResponse
+	0, // 0: sigstore.v1.Sigstore.CreateEntryResponseFromHash:input_type -> sigstore.v1.CreateEntryResponseFromHashRequest
+	1, // 1: sigstore.v1.Sigstore.CreateEntryResponseFromHash:output_type -> sigstore.v1.CreateEntryResponseFromHashResponse
 	1, // [1:2] is the sub-list for method output_type
 	0, // [0:1] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

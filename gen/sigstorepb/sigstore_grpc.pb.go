@@ -19,14 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Sigstore_CreateEntry_FullMethodName = "/sigstore.v1.Sigstore/CreateEntry"
+	Sigstore_CreateEntryResponseFromHash_FullMethodName = "/sigstore.v1.Sigstore/CreateEntryResponseFromHash"
 )
 
 // SigstoreClient is the client API for Sigstore service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SigstoreClient interface {
-	CreateEntry(ctx context.Context, in *CreateEntryRequest, opts ...grpc.CallOption) (*CreateEntryResponse, error)
+	CreateEntryResponseFromHash(ctx context.Context, in *CreateEntryResponseFromHashRequest, opts ...grpc.CallOption) (*CreateEntryResponseFromHashResponse, error)
 }
 
 type sigstoreClient struct {
@@ -37,10 +37,10 @@ func NewSigstoreClient(cc grpc.ClientConnInterface) SigstoreClient {
 	return &sigstoreClient{cc}
 }
 
-func (c *sigstoreClient) CreateEntry(ctx context.Context, in *CreateEntryRequest, opts ...grpc.CallOption) (*CreateEntryResponse, error) {
+func (c *sigstoreClient) CreateEntryResponseFromHash(ctx context.Context, in *CreateEntryResponseFromHashRequest, opts ...grpc.CallOption) (*CreateEntryResponseFromHashResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateEntryResponse)
-	err := c.cc.Invoke(ctx, Sigstore_CreateEntry_FullMethodName, in, out, cOpts...)
+	out := new(CreateEntryResponseFromHashResponse)
+	err := c.cc.Invoke(ctx, Sigstore_CreateEntryResponseFromHash_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +51,7 @@ func (c *sigstoreClient) CreateEntry(ctx context.Context, in *CreateEntryRequest
 // All implementations must embed UnimplementedSigstoreServer
 // for forward compatibility.
 type SigstoreServer interface {
-	CreateEntry(context.Context, *CreateEntryRequest) (*CreateEntryResponse, error)
+	CreateEntryResponseFromHash(context.Context, *CreateEntryResponseFromHashRequest) (*CreateEntryResponseFromHashResponse, error)
 	mustEmbedUnimplementedSigstoreServer()
 }
 
@@ -62,8 +62,8 @@ type SigstoreServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSigstoreServer struct{}
 
-func (UnimplementedSigstoreServer) CreateEntry(context.Context, *CreateEntryRequest) (*CreateEntryResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateEntry not implemented")
+func (UnimplementedSigstoreServer) CreateEntryResponseFromHash(context.Context, *CreateEntryResponseFromHashRequest) (*CreateEntryResponseFromHashResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateEntryResponseFromHash not implemented")
 }
 func (UnimplementedSigstoreServer) mustEmbedUnimplementedSigstoreServer() {}
 func (UnimplementedSigstoreServer) testEmbeddedByValue()                  {}
@@ -86,20 +86,20 @@ func RegisterSigstoreServer(s grpc.ServiceRegistrar, srv SigstoreServer) {
 	s.RegisterService(&Sigstore_ServiceDesc, srv)
 }
 
-func _Sigstore_CreateEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateEntryRequest)
+func _Sigstore_CreateEntryResponseFromHash_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateEntryResponseFromHashRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SigstoreServer).CreateEntry(ctx, in)
+		return srv.(SigstoreServer).CreateEntryResponseFromHash(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Sigstore_CreateEntry_FullMethodName,
+		FullMethod: Sigstore_CreateEntryResponseFromHash_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SigstoreServer).CreateEntry(ctx, req.(*CreateEntryRequest))
+		return srv.(SigstoreServer).CreateEntryResponseFromHash(ctx, req.(*CreateEntryResponseFromHashRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -112,8 +112,8 @@ var Sigstore_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SigstoreServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "CreateEntry",
-			Handler:    _Sigstore_CreateEntry_Handler,
+			MethodName: "CreateEntryResponseFromHash",
+			Handler:    _Sigstore_CreateEntryResponseFromHash_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
